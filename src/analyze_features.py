@@ -8,7 +8,7 @@ df = pd.read_csv(DATA_PATH)
 
 # Separate numerical and categorical columns
 numerical_cols = df.select_dtypes(include=["int64", "float64"]).columns
-categorical_cols = df.select_dtypes(include=["str"]).columns
+categorical_cols = df.select_dtypes(include=["object"]).columns
 
 print("Numerical Features:")
 print(list(numerical_cols))
@@ -105,3 +105,24 @@ plt.legend(title="Churn")
 plt.tight_layout()
 plt.show()
 
+# Churn vs Monthly Charges Analysis
+
+churn_yes = df[df["Churn"] == "Yes"]["MonthlyCharges"]
+churn_no = df[df["Churn"] == "No"]["MonthlyCharges"]
+
+plt.figure(figsize=(8, 5))
+
+plt.boxplot(
+    [churn_no, churn_yes],
+    tick_labels=["Not Churned", "Churned"]
+)
+
+plt.title("Customer Churn vs Monthly Charges")
+plt.xlabel("Customer Status")
+plt.ylabel("Monthly Charges")
+
+plt.tight_layout()
+plt.show()
+
+print("\nAverage Monthly Charges:")
+print(df.groupby("Churn")["MonthlyCharges"].mean().round(2))
