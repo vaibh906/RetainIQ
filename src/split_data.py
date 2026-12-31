@@ -1,36 +1,38 @@
-
+from pathlib import Path
 import pandas as pd
 from sklearn.model_selection import train_test_split
 
-# Load cleaned dataset
-df = pd.read_csv("data/cleaned_data.csv")
 
-# Remove customerID
-df = df.drop("customerID", axis=1)
+def split_dataset(X, y):
+    return train_test_split(
+        X, y,
+        test_size=0.2,
+        random_state=42,
+        stratify=y
+    )
 
-# Separate features and target
-X = df.drop("Churn", axis=1)
-y = df["Churn"]
 
-# Split dataset into training and testing
-X_train, X_test, y_train, y_test = train_test_split(
-    X,
-    y,
-    test_size=0.2,
-    random_state=42,
-    stratify=y
-)
+if __name__ == "__main__":
 
-# Display dataset shapes
-print("Training Features:", X_train.shape)
-print("Testing Features:", X_test.shape)
+    PROJECT_ROOT = Path(__file__).resolve().parent.parent
+    DATA_PATH = PROJECT_ROOT / "data" / "cleaned_data.csv"
 
-print("\nTraining Target:", y_train.shape)
-print("Testing Target:", y_test.shape)
+    df = pd.read_csv(DATA_PATH)
+    df = df.drop(columns=["customerID"])
 
-# Check churn distribution
-print("\nTraining Churn Distribution:")
-print(y_train.value_counts(normalize=True))
+    X = df.drop(columns=["Churn"])
+    y = df["Churn"]
 
-print("\nTesting Churn Distribution:")
-print(y_test.value_counts(normalize=True))
+    X_train, X_test, y_train, y_test = split_dataset(X, y)
+
+    print("Training Features:", X_train.shape)
+    print("Testing Features:", X_test.shape)
+
+    print("\nTraining Target:", y_train.shape)
+    print("Testing Target:", y_test.shape)
+
+    print("\nTraining Churn Distribution:")
+    print(y_train.value_counts(normalize=True))
+
+    print("\nTesting Churn Distribution:")
+    print(y_test.value_counts(normalize=True))
