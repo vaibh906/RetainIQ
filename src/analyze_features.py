@@ -126,3 +126,14 @@ plt.show()
 
 print("\nAverage Monthly Charges:")
 print(df.groupby("Churn")["MonthlyCharges"].mean().round(2))
+
+# Churn Rate by Contract
+
+contract_churn_rate = pd.crosstab(
+    df["Contract"],
+    df["Churn"],
+    normalize="index"
+) * 100
+
+print("\nChurn Rate by Contract (%):")
+print(contract_churn_rate.round(2))
