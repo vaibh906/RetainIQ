@@ -1,4 +1,7 @@
-# 🚀 RetainIQ
+# RetainIQ
+
+![RetainIQ — Customer intelligence and churn prediction](docs/assets/banner.png)
+
 ### AI-Powered Customer Intelligence & Churn Prediction System
 
 <p align="center">
@@ -8,10 +11,20 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.13-blue?logo=python&logoColor=white" />
   <img src="https://img.shields.io/badge/Machine%20Learning-Scikit--learn-orange?logo=scikitlearn&logoColor=white" />
-  <img src="https://img.shields.io/badge/Status-In%20Development-yellow" />
+  <img src="https://img.shields.io/badge/Status-ML%20Complete%20%7C%20Dashboard%20Planned-yellow" />
+  <img src="https://img.shields.io/badge/Explainability-SHAP-7c3aed" />
+  <img src="https://img.shields.io/badge/Test%20Accuracy-80.48%25-0d9488" />
 </p>
 
 ---
+
+## At a glance
+
+| Dataset | Final model | Test accuracy | Churn recall | CV ROC-AUC |
+|---:|---|---:|---:|---:|
+| 7,043 customers | Tuned Logistic Regression | 80.48% | 55.88% | 84.64% |
+
+> **Project status:** ML pipeline and SHAP report complete. Interactive dashboard and deployment are planned.
 
 ## 📌 Table of Contents
 
@@ -25,6 +38,8 @@
 - [Project Structure](#-project-structure)
 - [Installation and Setup](#-installation-and-setup)
 - [How to Run](#-how-to-run)
+- [Model Results](#-model-results)
+- [Explainable AI](#-explainable-ai)
 - [Current Progress](#-current-progress)
 - [Future Enhancements](#-future-enhancements)
 - [Learning Outcomes](#-learning-outcomes)
@@ -114,7 +129,9 @@ The `Churn` column is the target variable that our Machine Learning model aims t
 | Scikit-learn | Preprocessing and Machine Learning |
 | XGBoost | Gradient boosting algorithm |
 | SHAP | Model explainability |
-| Streamlit | Interactive web application |
+| Streamlit | Planned interactive web application |
+| Plotly | Planned interactive dashboard charts |
+| Custom CSS | Planned dashboard styling |
 | Joblib | Saving and loading trained models |
 | Git & GitHub | Version control |
 
@@ -122,42 +139,9 @@ The `Churn` column is the target variable that our Machine Learning model aims t
 
 The project follows an end-to-end Machine Learning workflow.
 
-```text
-             DATA COLLECTION
-                    |
-                    v
-             DATA UNDERSTANDING
-                    |
-                    v
-              DATA CLEANING
-                    |
-                    v
-        EXPLORATORY DATA ANALYSIS
-                    |
-                    v
-          DATA PREPROCESSING
-                    |
-                    v
-             TRAIN-TEST SPLIT
-                    |
-                    v
-        ENCODING & FEATURE SCALING
-                    |
-                    v
-             MODEL TRAINING
-                    |
-                    v
-            MODEL EVALUATION
-                    |
-                    v
-          HYPERPARAMETER TUNING
-                    |
-                    v
-          MODEL EXPLAINABILITY
-                    |
-                    v
-          STREAMLIT DEPLOYMENT
-```
+![RetainIQ project workflow](docs/assets/workflow.png)
+
+Preprocessing is fitted on the training portion within each pipeline or cross-validation fold, then applied to validation or test data without refitting.
 
 ### Workflow Explanation
 
@@ -177,20 +161,18 @@ The project follows an end-to-end Machine Learning workflow.
 
 RetainIQ is designed as a binary classification problem.
 
-### Planned Algorithms
+### Implemented Algorithms
 
 | Algorithm | Purpose |
 |---|---|
 | Logistic Regression | Baseline classification model |
 | Decision Tree | Rule-based classification |
 | Random Forest | Ensemble learning |
-| Support Vector Machine | Classification using decision boundaries |
-| K-Nearest Neighbors | Similarity-based classification |
 | XGBoost | Gradient boosting |
 
 ### Model Evaluation Metrics
 
-Model performance will be evaluated using:
+Model performance was evaluated using:
 
 - Accuracy
 - Precision
@@ -199,7 +181,77 @@ Model performance will be evaluated using:
 - Confusion Matrix
 - ROC-AUC Score
 
-Recall and F1-score will be particularly important when evaluating the model's ability to identify customers who may churn.
+Recall and F1-score are particularly important when evaluating the model's ability to identify customers who may churn.
+
+## 📈 Model Results
+
+### Data preparation and EDA
+
+- 7,043 customers: 1,869 churned (26.54%) and 5,174 retained.
+- Converted `TotalCharges` to numeric and filled 11 missing values with zero (all had zero tenure).
+- Removed `customerID` from model features.
+- Stratified 80/20 split (`random_state=42`): 5,634 training and 1,409 test customers.
+- StandardScaler and OneHotEncoder are fitted within the training pipeline; 19 input features become 45 processed features.
+
+| Contract type | Observed churn rate |
+|---|---:|
+| Month-to-month | 42.71% |
+| One year | 11.27% |
+| Two year | 2.83% |
+
+![Customer distribution and observed churn rates by contract](docs/assets/customer_insights.png)
+
+### Baseline test results
+
+![Baseline test accuracy and positive-class recall by model](docs/assets/baseline_comparison.png)
+
+| Model | Accuracy | Churn precision | Churn recall | Churn F1 |
+|---|---:|---:|---:|---:|
+| Logistic Regression | 80.55% | 66% | 56% | 60% |
+| Decision Tree | 72.11% | 48% | 49% | 48% |
+| Random Forest | 78.64% | 63% | 49% | 55% |
+| XGBoost | 77.29% | 58% | 51% | 54% |
+
+### Hyperparameter tuning
+
+GridSearchCV tested 10 combinations across five stratified folds (50 fits), optimizing macro F1 on training data. Best settings: `C=10`, `class_weight=None`, `max_iter=1000` (fixed).
+
+### Five-fold cross-validation (training data)
+
+![Cross-validation macro F1 and ROC-AUC by model](docs/assets/cross_validation.png)
+
+| Model | Accuracy | Precision | Recall | F1 | Macro F1 | ROC-AUC |
+|---|---:|---:|---:|---:|---:|---:|
+| **Tuned Logistic Regression** | **0.8039** | **0.6557** | **0.5498** | **0.5975** | **0.7339** | **0.8464** |
+| Logistic Regression | 0.8021 | 0.6529 | 0.5431 | 0.5923 | 0.7308 | 0.8462 |
+| XGBoost | 0.7849 | 0.6139 | 0.5124 | 0.5583 | 0.7080 | 0.8227 |
+| Random Forest | 0.7852 | 0.6260 | 0.4742 | 0.5394 | 0.6997 | 0.8178 |
+| Decision Tree | 0.7267 | 0.4855 | 0.4970 | 0.4909 | 0.6520 | 0.6534 |
+
+Precision, recall and F1 refer to the positive (churn) class.
+
+### Selected model: Tuned Logistic Regression
+
+The tuned model was selected based on its leading cross-validation macro F1 and ROC-AUC. Its test accuracy is **80.48%**, slightly below the original Logistic Regression.
+
+| Actual / Predicted | No churn | Churn |
+|---|---:|---:|
+| No churn | 925 | 110 |
+| Churn | 165 | 209 |
+
+![Tuned Logistic Regression confusion matrix](docs/assets/confusion_matrix.png)
+
+The complete preprocessing and classification pipeline is saved in `models/churn_model.joblib`. Reloading the artifact reproduced the test accuracy.
+
+**Limitations:** Churn recall is approximately 56%, leaving 165 churn cases undetected. Tuning and comparison reused the same CV folds, so the tuned score may be optimistic. The test set has also been inspected during development; independent validation is needed before production use.
+
+## 🔍 Explainable AI
+
+SHAP LinearExplainer explains the selected Logistic Regression model using 100 background samples from training data. The generated report covers 1,409 test customers and 45 transformed features.
+
+![SHAP summary plot](reports/shap_summary.png)
+
+Important model features include monthly charges, tenure, internet service, total charges and contract type. SHAP contributions explain the model's log-odds predictions, not causal effects on customer churn.
 
 ## 📁 Project Structure
 
@@ -222,11 +274,20 @@ RetainIQ/
 │   ├── clean_data.py
 │   ├── analyze_categories.py
 │   ├── preprocess_data.py
-│   └── split_data.py
+│   ├── split_data.py
+│   ├── train_model.py
+│   ├── tune_model.py
+│   ├── compare_models.py
+│   ├── save_model.py
+│   └── explain_model.py
 │
 ├── models/
+│   └── churn_model.joblib
 ├── reports/
+│   └── shap_summary.png
 │
+├── docs/
+│   └── assets/              # README charts and graphics
 ├── .gitignore
 ├── requirements.txt
 └── README.md
@@ -299,17 +360,28 @@ python src/download_data.py
 python src/clean_data.py
 ```
 
-### Step 8: Run Preprocessing
+### Step 8: Continue to model training
+
+The training scripts below build their own preprocessing pipelines and use `data/cleaned_data.csv`. The standalone `src/preprocess_data.py` is an earlier exploration script; its string dtype selector may require adjustment for the installed Pandas version.
+
+## ▶️ How to Run
+
+From the repository root, after downloading and cleaning the dataset:
 
 ```bash
-python src/preprocess_data.py
+python src/split_data.py
+python src/train_model.py
+python src/tune_model.py
+python src/compare_models.py
+python src/save_model.py
+python src/explain_model.py
 ```
 
-**Note:** Run the cleaning script before preprocessing because the preprocessing script uses `data/cleaned_data.csv`.
+The last two scripts generate the saved pipeline and SHAP report. The README charts are static snapshots of the recorded results, not live dashboard metrics. Only load trusted Joblib artifacts.
 
 ## 📦 Requirements
 
-All project dependencies are maintained in `requirements.txt`.
+Install project dependencies from `requirements.txt`. Ensure it includes the packages used by the ML scripts (including XGBoost, SHAP and Joblib). Dashboard dependencies will be finalized before deployment.
 
 Install them using:
 
@@ -331,16 +403,21 @@ See the [`requirements.txt`](requirements.txt) file for the complete dependency 
 | Data Quality Checking | ✅ Completed |
 | Data Cleaning | ✅ Completed |
 | Target Analysis | ✅ Completed |
-| Feature Analysis | ✅ Initial analysis completed |
+| Feature Analysis | ✅ Completed |
 | Categorical Analysis | ✅ Completed |
 | Train-Test Split | ✅ Completed |
 | One-Hot Encoding | ✅ Completed |
 | Feature Scaling | ✅ Completed |
-| Model Training | ⏳ Upcoming |
-| Model Evaluation | ⏳ Upcoming |
-| Hyperparameter Tuning | ⏳ Upcoming |
-| SHAP Explainability | ⏳ Upcoming |
-| Streamlit Dashboard | ⏳ Upcoming |
+| Model Training | ✅ Completed |
+| Model Evaluation | ✅ Completed |
+| Hyperparameter Tuning | ✅ Completed |
+| SHAP Explainability | ✅ Completed |
+| Cross-validation | ✅ Completed |
+| Model Selection | ✅ Completed |
+| Model Saving and Reload Verification | ✅ Completed |
+| Streamlit Dashboard | 🚧 In development / planning |
+| Application Testing | ⏳ Upcoming |
+| Cloud Deployment | ⏳ Upcoming |
 
 </details>
 
@@ -348,16 +425,16 @@ See the [`requirements.txt`](requirements.txt) file for the complete dependency 
 
 The following features are planned:
 
-- Train and compare multiple Machine Learning algorithms.
-- Perform cross-validation.
-- Apply hyperparameter tuning.
-- Investigate class imbalance handling techniques.
-- Improve feature engineering.
-- Explain predictions using SHAP.
-- Build an interactive Streamlit dashboard.
-- Save and load the best-performing model.
-- Develop customer-level churn risk analysis.
-- Explore customer retention recommendations.
+- Premium dark-themed Streamlit dashboard with Plotly charts and custom CSS.
+- Customer analytics overview and interactive filters.
+- Individual churn probability and risk assessment.
+- Customer-level SHAP explanations.
+- Bulk CSV prediction and downloadable reports.
+- Retention recommendations and model performance dashboard.
+- Application testing and deployment on Streamlit Community Cloud.
+- Further validation, class imbalance experiments and threshold optimization.
+
+**Live demo:** Not deployed yet.
 
 ## 🎓 Learning Outcomes
 
