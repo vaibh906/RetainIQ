@@ -1,9 +1,13 @@
 from pathlib import Path
+from functools import lru_cache
+
 import pandas as pd
 import joblib
+import shap
 
 from fastapi import FastAPI
 from pydantic import BaseModel
+from sklearn.model_selection import train_test_split
 
 app = FastAPI(title="RetainIQ API")
 
@@ -87,4 +91,80 @@ def customer_analytics():
         "retained_customers": retained_customers,
         "churn_rate": round(churn_rate, 2),
         "contract_churn": contract_churn["Yes"].round(2).to_dict()
+    }
+
+
+# Initialize SHAP explainer
+@lru_cache(maxsize=1)
+def get_explainer():
+
+    df = pd.read_csv(DATA_PATH)
+
+    X = df.drop(columns=["customerID", "Churn"])
+    y = df["Churn"].map({"No": 0, "Yes": 1})
+
+    X_train, _, _, _ = train_test_split(
+        X, y,
+        test_size=0.2,
+        random_state=42,
+        stratify=y
+    )
+
+    background = X_train.sample(n=100, random_state=42)
+
+    preprocessor = model.named_steps["preprocessor"]
+    classifier = model.named_steps["model"]
+
+    background_processed = preprocessor.transform(background)
+
+    explainer = shap.LinearExplainer(
+        classifier,
+        background_processed
+    )
+
+    return explainer
+
+
+# SHAP Explainability API
+@app.post("/explain")
+def explain_prediction(customer: CustomerData):
+
+    input_data = pd.DataFrame([customer.model_dump()])
+
+    preprocessor = model.named_steps["preprocessor"]
+
+    processed_data = preprocessor.transform(input_data)
+
+    feature_names = preprocessor.get_feature_names_out()
+
+    explainer = get_explainer()
+
+    shap_values = explainer(processed_data).values[0]
+
+    explanations = []
+
+    for feature, value in zip(feature_names, shap_values):
+
+        explanations.append({
+            "feature": str(feature),
+            "impact": round(float(value), 4),
+            "direction": (
+                "Increases churn risk" if value > 0
+                else "Decreases churn risk" if value < 0
+                else "Neutral"
+            )
+        })
+
+    explanations.sort(
+        key=lambda item: abs(item["impact"]),
+        reverse=True
+    )
+
+    return {
+        "churn_probability": round(
+            float(model.predict_proba(input_data)[0][1]) * 100,
+            2
+        ),
+        "top_factors": explanations[:10],
+        "impact_unit": "log-odds"
     }
