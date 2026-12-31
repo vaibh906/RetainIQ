@@ -7,10 +7,12 @@ from pydantic import BaseModel
 
 app = FastAPI(title="RetainIQ API")
 
-# Load saved ML model
+# Project paths
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 MODEL_PATH = PROJECT_ROOT / "models" / "churn_model.joblib"
+DATA_PATH = PROJECT_ROOT / "data" / "cleaned_data.csv"
 
+# Load trained model
 model = joblib.load(MODEL_PATH)
 
 
@@ -46,7 +48,7 @@ def home():
     }
 
 
-# Prediction API
+# Churn Prediction API
 @app.post("/predict")
 def predict_churn(customer: CustomerData):
 
@@ -58,4 +60,31 @@ def predict_churn(customer: CustomerData):
     return {
         "prediction": "Yes" if prediction == 1 else "No",
         "churn_probability": round(probability * 100, 2)
+    }
+
+
+# Customer Analytics API
+@app.get("/analytics")
+def customer_analytics():
+
+    df = pd.read_csv(DATA_PATH)
+
+    total_customers = len(df)
+    churned_customers = int((df["Churn"] == "Yes").sum())
+    retained_customers = int((df["Churn"] == "No").sum())
+
+    churn_rate = (churned_customers / total_customers) * 100
+
+    contract_churn = pd.crosstab(
+        df["Contract"],
+        df["Churn"],
+        normalize="index"
+    ) * 100
+
+    return {
+        "total_customers": total_customers,
+        "churned_customers": churned_customers,
+        "retained_customers": retained_customers,
+        "churn_rate": round(churn_rate, 2),
+        "contract_churn": contract_churn["Yes"].round(2).to_dict()
     }
