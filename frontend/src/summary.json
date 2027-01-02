@@ -1,0 +1,333 @@
+{
+  "analytics": {
+    "total_customers": 7043,
+    "churned_customers": 1869,
+    "retained_customers": 5174,
+    "churn_rate": 26.54,
+    "contract_churn": {
+      "Month-to-month": 42.71,
+      "Two year": 2.83,
+      "One year": 11.27
+    }
+  },
+  "groups": {
+    "Contract": [
+      {
+        "label": "Month-to-month",
+        "count": 3875,
+        "churned": 1655
+      },
+      {
+        "label": "Two year",
+        "count": 1695,
+        "churned": 48
+      },
+      {
+        "label": "One year",
+        "count": 1473,
+        "churned": 166
+      }
+    ],
+    "InternetService": [
+      {
+        "label": "Fiber optic",
+        "count": 3096,
+        "churned": 1297
+      },
+      {
+        "label": "DSL",
+        "count": 2421,
+        "churned": 459
+      },
+      {
+        "label": "No",
+        "count": 1526,
+        "churned": 113
+      }
+    ],
+    "PaymentMethod": [
+      {
+        "label": "Electronic check",
+        "count": 2365,
+        "churned": 1071
+      },
+      {
+        "label": "Mailed check",
+        "count": 1612,
+        "churned": 308
+      },
+      {
+        "label": "Bank transfer (automatic)",
+        "count": 1544,
+        "churned": 258
+      },
+      {
+        "label": "Credit card (automatic)",
+        "count": 1522,
+        "churned": 232
+      }
+    ],
+    "TechSupport": [
+      {
+        "label": "No",
+        "count": 3473,
+        "churned": 1446
+      },
+      {
+        "label": "Yes",
+        "count": 2044,
+        "churned": 310
+      },
+      {
+        "label": "No internet service",
+        "count": 1526,
+        "churned": 113
+      }
+    ],
+    "OnlineSecurity": [
+      {
+        "label": "No",
+        "count": 3498,
+        "churned": 1461
+      },
+      {
+        "label": "Yes",
+        "count": 2019,
+        "churned": 295
+      },
+      {
+        "label": "No internet service",
+        "count": 1526,
+        "churned": 113
+      }
+    ],
+    "PaperlessBilling": [
+      {
+        "label": "Yes",
+        "count": 4171,
+        "churned": 1400
+      },
+      {
+        "label": "No",
+        "count": 2872,
+        "churned": 469
+      }
+    ],
+    "3": [
+      {
+        "label": "0–3",
+        "count": 1062,
+        "churned": 597
+      },
+      {
+        "label": "4–6",
+        "count": 419,
+        "churned": 187
+      },
+      {
+        "label": "7–9",
+        "count": 373,
+        "churned": 139
+      },
+      {
+        "label": "10–12",
+        "count": 332,
+        "churned": 114
+      },
+      {
+        "label": "13–15",
+        "count": 284,
+        "churned": 99
+      },
+      {
+        "label": "16–18",
+        "count": 264,
+        "churned": 78
+      },
+      {
+        "label": "19–21",
+        "count": 207,
+        "churned": 54
+      },
+      {
+        "label": "22–24",
+        "count": 269,
+        "churned": 63
+      },
+      {
+        "label": "25–27",
+        "count": 230,
+        "churned": 51
+      },
+      {
+        "label": "28–30",
+        "count": 201,
+        "churned": 43
+      },
+      {
+        "label": "31–33",
+        "count": 198,
+        "churned": 49
+      },
+      {
+        "label": "34–36",
+        "count": 203,
+        "churned": 37
+      },
+      {
+        "label": "37–39",
+        "count": 180,
+        "churned": 42
+      },
+      {
+        "label": "40–42",
+        "count": 199,
+        "churned": 41
+      },
+      {
+        "label": "43–45",
+        "count": 177,
+        "churned": 27
+      },
+      {
+        "label": "46–48",
+        "count": 206,
+        "churned": 35
+      },
+      {
+        "label": "49–51",
+        "count": 202,
+        "churned": 33
+      },
+      {
+        "label": "52–54",
+        "count": 218,
+        "churned": 35
+      },
+      {
+        "label": "55–57",
+        "count": 209,
+        "churned": 27
+      },
+      {
+        "label": "58–60",
+        "count": 203,
+        "churned": 25
+      },
+      {
+        "label": "61–63",
+        "count": 218,
+        "churned": 17
+      },
+      {
+        "label": "64–66",
+        "count": 245,
+        "churned": 26
+      },
+      {
+        "label": "67–69",
+        "count": 293,
+        "churned": 27
+      },
+      {
+        "label": "70–72",
+        "count": 651,
+        "churned": 23
+      }
+    ],
+    "6": [
+      {
+        "label": "0–6",
+        "count": 1481,
+        "churned": 784
+      },
+      {
+        "label": "7–12",
+        "count": 705,
+        "churned": 253
+      },
+      {
+        "label": "13–18",
+        "count": 548,
+        "churned": 177
+      },
+      {
+        "label": "19–24",
+        "count": 476,
+        "churned": 117
+      },
+      {
+        "label": "25–30",
+        "count": 431,
+        "churned": 94
+      },
+      {
+        "label": "31–36",
+        "count": 401,
+        "churned": 86
+      },
+      {
+        "label": "37–42",
+        "count": 379,
+        "churned": 83
+      },
+      {
+        "label": "43–48",
+        "count": 383,
+        "churned": 62
+      },
+      {
+        "label": "49–54",
+        "count": 420,
+        "churned": 68
+      },
+      {
+        "label": "55–60",
+        "count": 412,
+        "churned": 52
+      },
+      {
+        "label": "61–66",
+        "count": 463,
+        "churned": 43
+      },
+      {
+        "label": "67–72",
+        "count": 944,
+        "churned": 50
+      }
+    ],
+    "12": [
+      {
+        "label": "0–12",
+        "count": 2186,
+        "churned": 1037
+      },
+      {
+        "label": "13–24",
+        "count": 1024,
+        "churned": 294
+      },
+      {
+        "label": "25–36",
+        "count": 832,
+        "churned": 180
+      },
+      {
+        "label": "37–48",
+        "count": 762,
+        "churned": 145
+      },
+      {
+        "label": "49–60",
+        "count": 832,
+        "churned": 120
+      },
+      {
+        "label": "61–72",
+        "count": 1407,
+        "churned": 93
+      }
+    ]
+  }
+}

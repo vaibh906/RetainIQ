@@ -1,0 +1,279 @@
+{
+  "intercept": -0.5033421377457917,
+  "features": [
+    {
+      "field": "SeniorCitizen",
+      "mean": 0.16329428470003549,
+      "scale": 0.3696339558053876,
+      "weight": 0.054187758901676986,
+      "reference": 0.3157332097525423
+    },
+    {
+      "field": "tenure",
+      "mean": 32.48509052183174,
+      "scale": 24.56656301538815,
+      "weight": -1.3028631999853149,
+      "reference": -0.06777873326393871
+    },
+    {
+      "field": "MonthlyCharges",
+      "mean": 64.92996095136671,
+      "scale": 30.135430576006627,
+      "weight": -2.0007879246577986,
+      "reference": 0.12178485518489061
+    },
+    {
+      "field": "TotalCharges",
+      "mean": 2299.33468228612,
+      "scale": 2279.001996496138,
+      "weight": 0.5812438416949129,
+      "reference": 0.017271076451181495
+    },
+    {
+      "field": "gender",
+      "category": "Female",
+      "weight": -0.2314631587127153,
+      "reference": 0.53
+    },
+    {
+      "field": "gender",
+      "category": "Male",
+      "weight": -0.20781230290622663,
+      "reference": 0.47
+    },
+    {
+      "field": "Partner",
+      "category": "No",
+      "weight": -0.23002404884205122,
+      "reference": 0.54
+    },
+    {
+      "field": "Partner",
+      "category": "Yes",
+      "weight": -0.20925141277689507,
+      "reference": 0.46
+    },
+    {
+      "field": "Dependents",
+      "category": "No",
+      "weight": -0.10800901976258008,
+      "reference": 0.74
+    },
+    {
+      "field": "Dependents",
+      "category": "Yes",
+      "weight": -0.3312664418563527,
+      "reference": 0.26
+    },
+    {
+      "field": "PhoneService",
+      "category": "No",
+      "weight": -0.48991870628761197,
+      "reference": 0.15
+    },
+    {
+      "field": "PhoneService",
+      "category": "Yes",
+      "weight": 0.050643244668681815,
+      "reference": 0.85
+    },
+    {
+      "field": "MultipleLines",
+      "category": "No",
+      "weight": -0.2824453472662565,
+      "reference": 0.42
+    },
+    {
+      "field": "MultipleLines",
+      "category": "No phone service",
+      "weight": -0.48991870628761197,
+      "reference": 0.15
+    },
+    {
+      "field": "MultipleLines",
+      "category": "Yes",
+      "weight": 0.3330885919349391,
+      "reference": 0.43
+    },
+    {
+      "field": "InternetService",
+      "category": "DSL",
+      "weight": -1.1465433656510404,
+      "reference": 0.35
+    },
+    {
+      "field": "InternetService",
+      "category": "Fiber optic",
+      "weight": 1.303759509249615,
+      "reference": 0.5
+    },
+    {
+      "field": "InternetService",
+      "category": "No",
+      "weight": -0.5964916052175134,
+      "reference": 0.15
+    },
+    {
+      "field": "OnlineSecurity",
+      "category": "No",
+      "weight": 0.12694804150848574,
+      "reference": 0.54
+    },
+    {
+      "field": "OnlineSecurity",
+      "category": "No internet service",
+      "weight": -0.5964916052175134,
+      "reference": 0.15
+    },
+    {
+      "field": "OnlineSecurity",
+      "category": "Yes",
+      "weight": 0.03026810209011914,
+      "reference": 0.31
+    },
+    {
+      "field": "OnlineBackup",
+      "category": "No",
+      "weight": 0.004206019333855959,
+      "reference": 0.49
+    },
+    {
+      "field": "OnlineBackup",
+      "category": "No internet service",
+      "weight": -0.5964916052175134,
+      "reference": 0.15
+    },
+    {
+      "field": "OnlineBackup",
+      "category": "Yes",
+      "weight": 0.1530101242646911,
+      "reference": 0.36
+    },
+    {
+      "field": "DeviceProtection",
+      "category": "No",
+      "weight": -0.0646317909014789,
+      "reference": 0.39
+    },
+    {
+      "field": "DeviceProtection",
+      "category": "No internet service",
+      "weight": -0.5964916052175134,
+      "reference": 0.15
+    },
+    {
+      "field": "DeviceProtection",
+      "category": "Yes",
+      "weight": 0.22184793450006687,
+      "reference": 0.46
+    },
+    {
+      "field": "TechSupport",
+      "category": "No",
+      "weight": 0.1011212010023309,
+      "reference": 0.54
+    },
+    {
+      "field": "TechSupport",
+      "category": "No internet service",
+      "weight": -0.5964916052175134,
+      "reference": 0.15
+    },
+    {
+      "field": "TechSupport",
+      "category": "Yes",
+      "weight": 0.05609494259622673,
+      "reference": 0.31
+    },
+    {
+      "field": "StreamingTV",
+      "category": "No",
+      "weight": -0.36121672677820477,
+      "reference": 0.43
+    },
+    {
+      "field": "StreamingTV",
+      "category": "No internet service",
+      "weight": -0.5964916052175134,
+      "reference": 0.15
+    },
+    {
+      "field": "StreamingTV",
+      "category": "Yes",
+      "weight": 0.5184328703767835,
+      "reference": 0.42
+    },
+    {
+      "field": "StreamingMovies",
+      "category": "No",
+      "weight": -0.361810232577303,
+      "reference": 0.43
+    },
+    {
+      "field": "StreamingMovies",
+      "category": "No internet service",
+      "weight": -0.5964916052175134,
+      "reference": 0.15
+    },
+    {
+      "field": "StreamingMovies",
+      "category": "Yes",
+      "weight": 0.5190263761758801,
+      "reference": 0.42
+    },
+    {
+      "field": "Contract",
+      "category": "Month-to-month",
+      "weight": 0.5414650094091346,
+      "reference": 0.58
+    },
+    {
+      "field": "Contract",
+      "category": "One year",
+      "weight": -0.15708075818984904,
+      "reference": 0.24
+    },
+    {
+      "field": "Contract",
+      "category": "Two year",
+      "weight": -0.8236597128382388,
+      "reference": 0.18
+    },
+    {
+      "field": "PaperlessBilling",
+      "category": "No",
+      "weight": -0.40480803730968395,
+      "reference": 0.28
+    },
+    {
+      "field": "PaperlessBilling",
+      "category": "Yes",
+      "weight": -0.03446742430927285,
+      "reference": 0.72
+    },
+    {
+      "field": "PaymentMethod",
+      "category": "Bank transfer (automatic)",
+      "weight": -0.21881466513252282,
+      "reference": 0.23
+    },
+    {
+      "field": "PaymentMethod",
+      "category": "Credit card (automatic)",
+      "weight": -0.24568041782899366,
+      "reference": 0.19
+    },
+    {
+      "field": "PaymentMethod",
+      "category": "Electronic check",
+      "weight": 0.1669551070354664,
+      "reference": 0.37
+    },
+    {
+      "field": "PaymentMethod",
+      "category": "Mailed check",
+      "weight": -0.14173548569288383,
+      "reference": 0.21
+    }
+  ]
+}
