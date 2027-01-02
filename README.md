@@ -1,374 +1,213 @@
+![RetainIQ | Telecom churn prediction. Observed churn rates by contract are 42.71% for month-to-month, 11.27% for one year and 2.83% for two years.](docs/assets/dashboard/retainiq.png)
+
+<p align="center">
+  <img alt="Python" src="https://img.shields.io/badge/Python-306998?style=flat-square&amp;logo=python&amp;logoColor=white">
+  <img alt="scikit-learn" src="https://img.shields.io/badge/scikit--learn-165875?style=flat-square&amp;logo=scikitlearn&amp;logoColor=white">
+  <img alt="SHAP" src="https://img.shields.io/badge/SHAP-7356B4?style=flat-square">
+  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-007D70?style=flat-square&amp;logo=fastapi&amp;logoColor=white">
+  <img alt="React" src="https://img.shields.io/badge/React-132C40?style=flat-square&amp;logo=react">
+  <img alt="Vite" src="https://img.shields.io/badge/Vite-6441A4?style=flat-square&amp;logo=vite&amp;logoColor=white">
+</p>
+
+<p align="center">
+  <a href="#dashboard">Dashboard</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="#api">API</a> ·
+  <a href="#model-results">Model results</a> ·
+  <a href="#project-structure">Project structure</a>
+</p>
+
 # RetainIQ
 
-![RetainIQ — Customer intelligence and churn prediction](docs/assets/banner.png)
+RetainIQ helps a telecom team explore which customer groups have the highest churn, estimate the risk for one customer and see which features influenced that estimate. It combines a React dashboard, a FastAPI service and an interpretable logistic regression model.
 
-### AI-Powered Customer Intelligence & Churn Prediction System
+**What stands out in the data?** Month-to-month customers made up 55% of accounts and nearly 89% of all churn cases (1,655 of 1,869). Their observed churn rate was 42.71%, compared with 2.83% for two-year contracts. This association is worth investigating before testing a retention offer.
 
-<p align="center">
-  <strong>Understand Customers • Predict Churn • Improve Retention</strong>
-</p>
+## Dashboard
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3.13-blue?logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/Machine%20Learning-Scikit--learn-orange?logo=scikitlearn&logoColor=white" />
-  <img src="https://img.shields.io/badge/Status-ML%20Complete%20%7C%20Dashboard%20Planned-yellow" />
-  <img src="https://img.shields.io/badge/Explainability-SHAP-7c3aed" />
-  <img src="https://img.shields.io/badge/Test%20Accuracy-80.48%25-0d9488" />
-</p>
+[Overview](#retention-overview) · [Churn predictor](#churn-predictor) · [Model performance](#model-performance)
 
----
+### Retention overview
 
-## At a glance
+Compare churn across contracts, payment methods and services. Change the tenure interval to 3, 6 or 12 months, hover over a group to see the underlying counts, or export the breakdown as CSV. The curve groups customers by time with the provider, so it does not show a calendar trend.
 
-| Dataset | Final model | Test accuracy | Churn recall | CV ROC-AUC |
-|---:|---|---:|---:|---:|
-| 7,043 customers | Tuned Logistic Regression | 80.48% | 55.88% | 84.64% |
+[![Retention overview with 7,043 customers, 5,174 retained, 1,869 churned and a 26.54% churn rate.](docs/assets/dashboard/overview.webp)](docs/assets/dashboard/overview.webp)
 
-> **Project status:** ML pipeline and SHAP report complete. Interactive dashboard and deployment are planned.
+### Churn predictor
 
-## 📌 Table of Contents
+Choose **New subscriber** and select **Predict churn**. The example has two months of tenure, a month-to-month contract and monthly charges of $95.50. The model estimates a **71.17%** probability of churn, above its 50% classification threshold.
 
-- [Overview](#-overview)
-- [Problem Statement](#-problem-statement)
-- [Project Objectives](#-project-objectives)
-- [Dataset](#-dataset)
-- [Technology Stack](#-technology-stack)
-- [Project Workflow](#-project-workflow)
-- [Machine Learning Approach](#-machine-learning-approach)
-- [Project Structure](#-project-structure)
-- [Installation and Setup](#-installation-and-setup)
-- [How to Run](#-how-to-run)
-- [Model Results](#-model-results)
-- [Explainable AI](#-explainable-ai)
-- [Current Progress](#-current-progress)
-- [Future Enhancements](#-future-enhancements)
-- [Learning Outcomes](#-learning-outcomes)
-- [Author](#-author)
+[![New subscriber form, 71.17% churn probability and a chart of the strongest SHAP contributions.](docs/assets/dashboard/prediction.webp)](docs/assets/dashboard/prediction.webp)
 
----
+**Read the explanation.** For this profile, short tenure raises the score and monthly charges lower it relative to the reference group. SHAP measures each contribution in log-odds. These values describe the prediction and cannot establish why a customer would leave.
 
-## 💡 Overview
+### Model performance
 
-**RetainIQ** is a Machine Learning-based customer intelligence system designed to predict customer churn using historical customer data.
+Compare five model configurations by accuracy, precision, recall, F1, macro F1 or ROC-AUC. The top panel shows results on the test set. The comparison table shows validation averages from the training set.
 
-Customer churn occurs when customers stop using a company's products or services. It is a major challenge for subscription-based businesses, especially in the telecommunications industry.
+[![Selected logistic regression model, test confusion matrix and five model configurations ranked by macro F1.](docs/assets/dashboard/performance.webp)](docs/assets/dashboard/performance.webp)
 
-RetainIQ aims to identify customers who are more likely to leave a service by analyzing their demographics, subscription details, service usage, and billing information.
+## Quick start
 
-The project focuses on building an end-to-end Machine Learning workflow — from data collection and analysis to model training, evaluation, explainability, and deployment.
+Use **Python 3.12 or 3.13**, **Node.js 22.12+ or 24**, npm and Git. These examples use Windows Command Prompt. After cloning, run the remaining steps from the repository root.
 
-**Our goal:** Turn customer data into meaningful insights that can help businesses make better retention decisions.
+### 1. Set up Python
 
-## 🎯 Problem Statement
+```bat
+git clone https://github.com/vaibh906/RetainIQ.git
+cd RetainIQ
+python -m venv .venv
+.venv\Scripts\activate.bat
+python -m pip install pandas numpy joblib "scikit-learn==1.8.0" shap fastapi "pydantic>=2" uvicorn
+```
 
-Businesses often identify customer churn only after customers cancel their subscriptions.
+On macOS or Linux, use `python3 -m venv .venv` and `source .venv/bin/activate`. The dashboard needs FastAPI and Uvicorn in addition to the ML packages listed in [requirements.txt](requirements.txt).
 
-This creates challenges such as:
+The repository includes the cleaned CSV and a fitted pipeline. Only load a Joblib file you trust. To build a fresh pipeline from the CSV, run `python src/save_model.py` before launching. This replaces the local model file.
 
-- Loss of recurring revenue.
-- Difficulty identifying customers at risk.
-- Limited understanding of customer behavior.
-- Missed opportunities for customer retention.
+### 2. Build the React dashboard
 
-RetainIQ aims to address this challenge by using Machine Learning to predict customer churn based on historical patterns.
+```bat
+cd frontend
+npm ci
+npm test
+npm run build
+cd ..
+```
 
-## 🎯 Project Objectives
+Git excludes the generated `frontend/build-local/` directory. Build once after cloning and rebuild when the frontend code changes.
 
-- Understand and analyze customer behavior.
-- Identify patterns associated with customer churn.
-- Perform data cleaning and preprocessing.
-- Build classification models to predict churn.
-- Compare multiple Machine Learning algorithms.
-- Evaluate models using appropriate performance metrics.
-- Understand important factors influencing predictions.
-- Explain predictions using SHAP.
-- Develop an interactive Streamlit dashboard.
+### 3. Start the application
 
-## 📊 Dataset
+```bat
+python frontend/run.py
+```
 
-This project uses the **IBM Telco Customer Churn Dataset**.
+Open [http://127.0.0.1:8050](http://127.0.0.1:8050). Look for **FastAPI connected** in the header. Press **Ctrl+C** in the terminal to stop the server.
 
-**Dataset Source:** [IBM Telco Customer Churn](https://github.com/IBM/telco-customer-churn-on-icp4d)
+<details>
+<summary><strong>Develop with hot reload or use Swagger UI</strong></summary>
 
-| Dataset Information | Details |
-|---|---|
-| Dataset Name | Telco Customer Churn |
-| Total Records | 7,043 |
-| Total Columns | 21 |
-| Problem Type | Binary Classification |
-| Target Variable | `Churn` |
-| Target Classes | Yes / No |
+Run the API separately from the repository root in the activated Python environment.
 
-### Important Features
+```bat
+python -m uvicorn backend.main:app --reload --port 8000
+```
 
-| Feature | Description |
-|---|---|
-| `gender` | Customer gender |
-| `SeniorCitizen` | Whether the customer is a senior citizen |
-| `Partner` | Whether the customer has a partner |
-| `Dependents` | Whether the customer has dependents |
-| `tenure` | Number of months the customer has stayed |
-| `InternetService` | Type of internet service |
-| `Contract` | Type of customer contract |
-| `PaymentMethod` | Customer payment method |
-| `MonthlyCharges` | Monthly service charges |
-| `TotalCharges` | Total amount charged |
-| `Churn` | Whether the customer left the service |
+Open [Swagger UI](http://127.0.0.1:8000/docs) to try the five endpoints. To edit React components, run the following commands in a second terminal from the repository root.
 
-The `Churn` column is the target variable that our Machine Learning model aims to predict.
+```bat
+cd frontend
+npm run dev
+```
 
-## 🛠️ Technology Stack
+Open the address printed by Vite. It forwards requests under `/api` to FastAPI on port 8000. The [frontend guide](frontend/README.md) includes troubleshooting steps.
 
-| Technology | Purpose |
-|---|---|
-| Python | Core programming language |
-| Pandas | Data manipulation and analysis |
-| NumPy | Numerical computations |
-| Matplotlib | Data visualization |
-| Seaborn | Statistical visualization |
-| Scikit-learn | Preprocessing and Machine Learning |
-| XGBoost | Gradient boosting algorithm |
-| SHAP | Model explainability |
-| Streamlit | Planned interactive web application |
-| Plotly | Planned interactive dashboard charts |
-| Custom CSS | Planned dashboard styling |
-| Joblib | Saving and loading trained models |
-| Git & GitHub | Version control |
+</details>
 
-## 🔄 Project Workflow
+## Architecture
 
-The project follows an end-to-end Machine Learning workflow.
+The launcher serves the React build and FastAPI on the same port. A click on **Predict churn** sends the same 19 fields to two routes. One returns the risk score and the other explains it.
 
-![RetainIQ project workflow](docs/assets/workflow.png)
+```mermaid
+flowchart TD
+    CSV["Cleaned customer data"] --> Train["Stratified split and training"]
+    Train --> Pipeline["Saved scikit-learn pipeline"]
+    Pipeline --> API["FastAPI"]
+    UI["React dashboard"] -->|"19 fields"| API
+    API -->|"POST /predict"| Risk["Churn probability"]
+    API -->|"POST /explain"| SHAP["SHAP contributions"]
+    Risk --> Result["Customer result"]
+    SHAP --> Result
+    UI -.->|"Built-in mode"| Local["Browser model"]
+    Local -.-> Result
+```
 
-Preprocessing is fitted on the training portion within each pipeline or cross-validation fold, then applied to validation or test data without refitting.
+- **Connected mode** uses FastAPI for customer totals, contract churn, predictions, explanations and recorded evaluation results. The React charts also use grouped counts from [summary.json](frontend/src/summary.json).
+- **Built-in mode** uses exported model weights and grouped data in the browser. The dashboard labels this mode when the API is unavailable. The prediction form can still score new profiles.
+- **Training** runs separately. The server loads the fitted pipeline at startup and caches the SHAP explainer after the first explanation.
 
-### Workflow Explanation
+## API
 
-| Stage | Description |
-|---|---|
-| Data Collection | Download and load the customer dataset |
-| Data Understanding | Explore rows, columns, data types, and features |
-| Data Cleaning | Handle missing values and data quality issues |
-| EDA | Discover patterns and relationships through analysis |
-| Preprocessing | Encode categorical features and scale numerical features |
-| Model Training | Train different classification algorithms |
-| Evaluation | Compare model performance |
-| Explainability | Understand predictions using SHAP |
-| Deployment | Build an interactive application using Streamlit |
+With the combined launcher on port 8050, add `/api` before each path. When running FastAPI directly on port 8000, use the paths as listed.
 
-## 🤖 Machine Learning Approach
+| Method | Path | Response |
+|---|---|---|
+| GET | `/` | Project name and backend status |
+| GET | `/analytics` | Customer totals, churn rate and churn by contract |
+| POST | `/predict` | Predicted class and churn probability in percent |
+| POST | `/explain` | Probability and the ten largest absolute SHAP contributions |
+| GET | `/performance` | Recorded validation scores, test accuracy, confusion matrix and model settings |
 
-RetainIQ is designed as a binary classification problem.
+### Try a prediction
 
-### Implemented Algorithms
+Keep the dashboard running. From the repository root in another terminal, send the [19-field example](docs/assets/dashboard/customer.json) to the local API.
 
-| Algorithm | Purpose |
-|---|---|
-| Logistic Regression | Baseline classification model |
-| Decision Tree | Rule-based classification |
-| Random Forest | Ensemble learning |
-| XGBoost | Gradient boosting |
+```bash
+curl -X POST "http://127.0.0.1:8050/api/predict" -H "Content-Type: application/json" --data-binary "@docs/assets/dashboard/customer.json"
+```
 
-### Model Evaluation Metrics
+```json
+{
+  "prediction": "Yes",
+  "churn_probability": 71.17
+}
+```
 
-Model performance was evaluated using:
+Use the same request with `/api/explain` to inspect the factors behind the score. The API returns the probability as a percentage, so the dashboard displays `71.17` as 71.17%.
 
-- Accuracy
-- Precision
-- Recall
-- F1-Score
-- Confusion Matrix
-- ROC-AUC Score
+## Model results
 
-Recall and F1-score are particularly important when evaluating the model's ability to identify customers who may churn.
+**Tuned logistic regression** led the five configurations on cross-validation macro F1 (73.39%) and ROC-AUC (0.8464). Its test accuracy was **80.48%**. The untuned model scored 80.55% on the same test set. Tuning improved the validation macro F1 by 0.31 percentage points.
 
-## 📈 Model Results
+### Test set
 
-### Data preparation and EDA
+| Actual outcome | Predicted to stay | Predicted to leave | Total |
+|---|---:|---:|---:|
+| Stayed | 925 | 110 | 1,035 |
+| Left | 165 | 209 | 374 |
+| **Total** | **1,090** | **319** | **1,409** |
 
-- 7,043 customers: 1,869 churned (26.54%) and 5,174 retained.
-- Converted `TotalCharges` to numeric and filled 11 missing values with zero (all had zero tenure).
-- Removed `customerID` from model features.
-- Stratified 80/20 split (`random_state=42`): 5,634 training and 1,409 test customers.
-- StandardScaler and OneHotEncoder are fitted within the training pipeline; 19 input features become 45 processed features.
+The model detected **209 of 374** customers who left, giving **55.88% churn recall**. It missed 165 and raised 110 false alarms. A team with limited outreach capacity should weigh those two costs before choosing a threshold.
 
-| Contract type | Observed churn rate |
-|---|---:|
-| Month-to-month | 42.71% |
-| One year | 11.27% |
-| Two year | 2.83% |
-
-![Customer distribution and observed churn rates by contract](docs/assets/customer_insights.png)
-
-### Baseline test results
-
-![Baseline test accuracy and positive-class recall by model](docs/assets/baseline_comparison.png)
-
-| Model | Accuracy | Churn precision | Churn recall | Churn F1 |
-|---|---:|---:|---:|---:|
-| Logistic Regression | 80.55% | 66% | 56% | 60% |
-| Decision Tree | 72.11% | 48% | 49% | 48% |
-| Random Forest | 78.64% | 63% | 49% | 55% |
-| XGBoost | 77.29% | 58% | 51% | 54% |
-
-### Hyperparameter tuning
-
-GridSearchCV tested 10 combinations across five stratified folds (50 fits), optimizing macro F1 on training data. Best settings: `C=10`, `class_weight=None`, `max_iter=1000` (fixed).
-
-### Five-fold cross-validation (training data)
-
-![Cross-validation macro F1 and ROC-AUC by model](docs/assets/cross_validation.png)
+<details>
+<summary><strong>Five-fold stratified cross-validation results</strong></summary>
 
 | Model | Accuracy | Precision | Recall | F1 | Macro F1 | ROC-AUC |
 |---|---:|---:|---:|---:|---:|---:|
-| **Tuned Logistic Regression** | **0.8039** | **0.6557** | **0.5498** | **0.5975** | **0.7339** | **0.8464** |
-| Logistic Regression | 0.8021 | 0.6529 | 0.5431 | 0.5923 | 0.7308 | 0.8462 |
-| XGBoost | 0.7849 | 0.6139 | 0.5124 | 0.5583 | 0.7080 | 0.8227 |
-| Random Forest | 0.7852 | 0.6260 | 0.4742 | 0.5394 | 0.6997 | 0.8178 |
-| Decision Tree | 0.7267 | 0.4855 | 0.4970 | 0.4909 | 0.6520 | 0.6534 |
+| **Tuned logistic regression** | **80.39%** | **65.57%** | **54.98%** | **59.75%** | **73.39%** | **0.8464** |
+| Logistic regression | 80.21% | 65.29% | 54.31% | 59.23% | 73.08% | 0.8462 |
+| XGBoost | 78.49% | 61.39% | 51.24% | 55.83% | 70.80% | 0.8227 |
+| Random forest | 78.52% | 62.60% | 47.42% | 53.94% | 69.97% | 0.8178 |
+| Decision tree | 72.67% | 48.55% | 49.70% | 49.09% | 65.20% | 0.6534 |
 
-Precision, recall and F1 refer to the positive (churn) class.
+Precision, recall and F1 refer to the churn class. Macro F1 gives equal weight to both classes. The dashboard displays ROC-AUC as a percentage, so 0.8464 appears as 84.64%.
 
-### Selected model: Tuned Logistic Regression
+[Cross-validation chart](docs/assets/cross_validation.png) · [Baseline comparison](docs/assets/baseline_comparison.png) · [Test confusion matrix](docs/assets/confusion_matrix.png)
 
-The tuned model was selected based on its leading cross-validation macro F1 and ROC-AUC. Its test accuracy is **80.48%**, slightly below the original Logistic Regression.
+</details>
 
-| Actual / Predicted | No churn | Churn |
-|---|---:|---:|
-| No churn | 925 | 110 |
-| Churn | 165 | 209 |
+### Training and explainability
 
-![Tuned Logistic Regression confusion matrix](docs/assets/confusion_matrix.png)
-
-The complete preprocessing and classification pipeline is saved in `models/churn_model.joblib`. Reloading the artifact reproduced the test accuracy.
-
-**Limitations:** Churn recall is approximately 56%, leaving 165 churn cases undetected. Tuning and comparison reused the same CV folds, so the tuned score may be optimistic. The test set has also been inspected during development; independent validation is needed before production use.
-
-## 🔍 Explainable AI
-
-SHAP LinearExplainer explains the selected Logistic Regression model using 100 background samples from training data. The generated report covers 1,409 test customers and 45 transformed features.
-
-![SHAP summary plot](reports/shap_summary.png)
-
-Important model features include monthly charges, tenure, internet service, total charges and contract type. SHAP contributions explain the model's log-odds predictions, not causal effects on customer churn.
-
-## 📁 Project Structure
-
-```text
-RetainIQ/
-│
-├── data/
-│   ├── Telco-Customer-Churn.csv
-│   └── cleaned_data.csv
-│
-├── notebooks/
-│
-├── src/
-│   ├── download_data.py
-│   ├── inspect_data.py
-│   ├── check_data_quality.py
-│   ├── analyze_target.py
-│   ├── analyze_features.py
-│   ├── inspect_columns.py
-│   ├── clean_data.py
-│   ├── analyze_categories.py
-│   ├── preprocess_data.py
-│   ├── split_data.py
-│   ├── train_model.py
-│   ├── tune_model.py
-│   ├── compare_models.py
-│   ├── save_model.py
-│   └── explain_model.py
-│
-├── models/
-│   └── churn_model.joblib
-├── reports/
-│   └── shap_summary.png
-│
-├── docs/
-│   └── assets/              # README charts and graphics
-├── .gitignore
-├── requirements.txt
-└── README.md
-```
-
-*Note: The structure will evolve as additional modules are developed.*
-
-## ⚙️ Installation and Setup
-
-Follow these steps to set up RetainIQ on your local machine.
-
-### Prerequisites
-
-Make sure you have the following installed:
-
-| Requirement | Recommended Version |
+| Stage | What the project does |
 |---|---|
-| Python | 3.10 or higher |
-| Git | Latest stable version |
-| VS Code | Recommended IDE |
-| pip | Python package manager |
+| Prepare | Uses the [IBM Telco Customer Churn dataset](https://github.com/IBM/telco-customer-churn-on-icp4d). Converts `TotalCharges` to numeric and fills 11 missing values with zero for accounts with zero tenure. |
+| Split | Excludes `customerID`, separates `Churn`, then splits 5,634 training and 1,409 test records with stratification and seed 42. |
+| Transform | Fits `StandardScaler` and `OneHotEncoder` inside the pipeline. The 19 input fields become 45 model features. |
+| Tune | Searches 10 combinations across five folds using macro F1. The selected settings are `C=10` and `class_weight=None`, with `max_iter=1000` fixed. |
+| Explain | The API uses 100 training profiles as the SHAP reference. The [global summary plot](reports/shap_summary.png) shows effects across all 1,409 test profiles. |
 
-### Step 1: Clone the Repository
+**Evaluation limits.** Tuning and comparison reused the same validation folds, and the test results were inspected during development. An independent dataset would give a stronger estimate of performance on future customers.
 
-```bash
-git clone https://github.com/vaibh906/RetainIQ.git
-```
+<details>
+<summary><strong>Reproduce the training runs and refresh the dashboard</strong></summary>
 
-### Step 2: Navigate to the Project Directory
-
-```bash
-cd RetainIQ
-```
-
-### Step 3: Create a Virtual Environment
+From the project root with the Python environment active, install the additional analysis dependencies and run the scripts in order.
 
 ```bash
-python -m venv .venv
-```
-
-### Step 4: Activate the Virtual Environment
-
-**Windows:**
-
-```bash
-.venv\Scripts\activate
-```
-
-**Linux / macOS:**
-
-```bash
-source .venv/bin/activate
-```
-
-### Step 5: Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### Step 6: Download the Dataset
-
-```bash
-python src/download_data.py
-```
-
-### Step 7: Clean the Dataset
-
-```bash
+python -m pip install -r requirements.txt
 python src/clean_data.py
-```
-
-### Step 8: Continue to model training
-
-The training scripts below build their own preprocessing pipelines and use `data/cleaned_data.csv`. The standalone `src/preprocess_data.py` is an earlier exploration script; its string dtype selector may require adjustment for the installed Pandas version.
-
-## ▶️ How to Run
-
-From the repository root, after downloading and cleaning the dataset:
-
-```bash
 python src/split_data.py
 python src/train_model.py
 python src/tune_model.py
@@ -377,95 +216,28 @@ python src/save_model.py
 python src/explain_model.py
 ```
 
-The last two scripts generate the saved pipeline and SHAP report. The README charts are static snapshots of the recorded results, not live dashboard metrics. Only load trusted Joblib artifacts.
+These commands regenerate the cleaned data, saved pipeline and SHAP report. To refresh the browser weights and grouped chart data, run `python frontend/scripts/export_model.py`, then rebuild the frontend. The export script checks the test matrix against the recorded experiment.
 
-## 📦 Requirements
-
-Install project dependencies from `requirements.txt`. Ensure it includes the packages used by the ML scripts (including XGBoost, SHAP and Joblib). Dashboard dependencies will be finalized before deployment.
-
-Install them using:
-
-```bash
-pip install -r requirements.txt
-```
-
-See the [`requirements.txt`](requirements.txt) file for the complete dependency list.
-
-## 📈 Current Progress
-
-<details>
-<summary><strong>View development progress</strong></summary>
-
-| Module | Status |
-|---|---|
-| Dataset Collection | ✅ Completed |
-| Data Understanding | ✅ Completed |
-| Data Quality Checking | ✅ Completed |
-| Data Cleaning | ✅ Completed |
-| Target Analysis | ✅ Completed |
-| Feature Analysis | ✅ Completed |
-| Categorical Analysis | ✅ Completed |
-| Train-Test Split | ✅ Completed |
-| One-Hot Encoding | ✅ Completed |
-| Feature Scaling | ✅ Completed |
-| Model Training | ✅ Completed |
-| Model Evaluation | ✅ Completed |
-| Hyperparameter Tuning | ✅ Completed |
-| SHAP Explainability | ✅ Completed |
-| Cross-validation | ✅ Completed |
-| Model Selection | ✅ Completed |
-| Model Saving and Reload Verification | ✅ Completed |
-| Streamlit Dashboard | 🚧 In development / planning |
-| Application Testing | ⏳ Upcoming |
-| Cloud Deployment | ⏳ Upcoming |
+The performance endpoint and [browser comparison](frontend/src/performance.json) contain recorded metrics. Update both after rerunning the experiments if the results change.
 
 </details>
 
-## 🚀 Future Enhancements
+## Project structure
 
-The following features are planned:
+| Location | Purpose |
+|---|---|
+| [data/](data/) | Original and cleaned customer data |
+| [src/](src/) | Data checks, exploration, preprocessing, training, tuning and evaluation |
+| [models/](models/) | Saved preprocessing and classification pipeline |
+| [backend/main.py](backend/main.py) | FastAPI routes, input validation and SHAP explanations |
+| [frontend/src/](frontend/src/) | React views, charts, API client and browser inference |
+| [frontend/run.py](frontend/run.py) | Local launcher for the React build and FastAPI |
+| [frontend/tests/](frontend/tests/) | Six automated tests covering scoring, form inputs, aggregates and API handling |
+| [reports/](reports/) | SHAP summary plot |
+| [docs/assets/](docs/assets/) | Charts and dashboard screenshots |
 
-- Premium dark-themed Streamlit dashboard with Plotly charts and custom CSS.
-- Customer analytics overview and interactive filters.
-- Individual churn probability and risk assessment.
-- Customer-level SHAP explanations.
-- Bulk CSV prediction and downloadable reports.
-- Retention recommendations and model performance dashboard.
-- Application testing and deployment on Streamlit Community Cloud.
-- Further validation, class imbalance experiments and threshold optimization.
+## Author
 
-**Live demo:** Not deployed yet.
+**Vaibhav Pande** · BE in Artificial Intelligence and Data Science
 
-## 🎓 Learning Outcomes
-
-Through this project, the following practical skills are being developed:
-
-- Python programming.
-- Data Analysis and EDA.
-- Data Cleaning and Preprocessing.
-- Feature Engineering.
-- Machine Learning Classification.
-- Model Evaluation.
-- Cross-Validation.
-- Hyperparameter Tuning.
-- Model Explainability.
-- Machine Learning Deployment.
-
-## 👨‍💻 Author
-
-**Vaibhav Pande**
-
-BE — Artificial Intelligence and Data Science
-
-- GitHub: [@vaibh906](https://github.com/vaibh906)
-- LinkedIn: [Vaibhav Pande](https://www.linkedin.com/in/vaibhav-pande-996a10360)
-
----
-
-<p align="center">
-  <strong>RetainIQ — Turning Customer Data into Retention Insights.</strong>
-</p>
-
-<p align="center">
-  ⭐ If you find this project interesting, consider giving it a star!
-</p>
+[GitHub](https://github.com/vaibh906) · [LinkedIn](https://www.linkedin.com/in/vaibhav-pande-996a10360)
